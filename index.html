@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = r"""<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -18,6 +18,9 @@
       --success-bg: #dcfce7;
       --danger: #dc2626;
       --danger-bg: #fee2e2;
+      --hint-bg: #f0f9ff;
+      --hint-border: #7dd3fc;
+      --hint-text: #0c4a6e;
     }
 
     * {
@@ -108,6 +111,49 @@
       margin: 18px 0 10px 0;
       font-size: 1.05rem;
       color: #111827;
+    }
+
+    /* Hint / Indonesian Translation Styles */
+    .hint-toggle {
+      background: var(--hint-bg);
+      border: 1px solid var(--hint-border);
+      color: var(--hint-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 4px;
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hint-toggle:hover {
+      background: #e0f2fe;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 4px;
+      margin-bottom: 8px;
+      padding: 7px 10px;
+      background: var(--hint-bg);
+      border-left: 3px solid #0284c7;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.86rem;
+      color: var(--hint-text);
+      font-style: italic;
+    }
+
+    .hint-inline {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--hint-text);
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 2px;
     }
 
     /* Custom Audio Player Box */
@@ -228,7 +274,7 @@
     .question-item label {
       display: block;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       font-size: 0.95rem;
     }
 
@@ -377,11 +423,12 @@
 <div class="container">
   <header>
     <h1>Test Final FT X — Exercice Interactif (Niveau Difficile)</h1>
-    <p>Compatible GitHub Pages (lecture automatique depuis <code>audio/exo1.mp3</code>, etc.) + sauvegarde automatique dans le navigateur.</p>
+    <p>Compatible GitHub Pages (lecture automatique depuis <code>audio/exo1.mp3</code>, etc.) + sauvegarde automatique + <strong>Hint Terjemahan Bahasa Indonesia</strong>.</p>
   </header>
 
   <div class="github-tip">
     <strong>💡 Mode GitHub :</strong> Placez vos fichiers audio dans votre dépôt GitHub sous les noms <code>audio/exo1.mp3</code>, <code>audio/exo2.mp3</code> et <code>audio/exo3.mp3</code> pour qu'ils se chargent automatiquement pour tous vos visiteurs. Vous pouvez aussi importer un fichier local ci-dessous : il restera sauvegardé même après rafraîchissement de la page.
+    <br><button type="button" class="hint-toggle" onclick="toggleAllHints(this)">🇮🇩 Afficher / Masquer tous les hints (Terjemahan)</button>
   </div>
 
   <div id="score-banner"></div>
@@ -390,9 +437,16 @@
   <div class="card">
     <span class="section-badge">25 points • 3 écoutes max par exercice</span>
     <h2>Épreuve 1 : Compréhension orale</h2>
+    <button type="button" class="hint-toggle" onclick="toggleHint('h-ep1')">🇮🇩 Hint (Terjemahan)</button>
+    <div class="hint-box" id="h-ep1">
+      <strong>Ujian 1: Pemahaman Mendengarkan (Listening)</strong> — 25 poin • Maksimal 3 kali putar per latihan.
+    </div>
 
     <!-- EXO 1 -->
     <h3>Exo 1 : 3 questions sur les caractères</h3>
+    <button type="button" class="hint-toggle" onclick="toggleHint('h-exo1-title')">🇮🇩 Hint (Terjemahan)</button>
+    <div class="hint-box" id="h-exo1-title">Latihan 1: 3 pertanyaan tentang sifat/karakter.</div>
+
     <div class="audio-box">
       <div class="audio-controls-row">
         <label class="file-label" for="audio-input-1">📁 Remplacer Audio (Sauvegardé)</label>
@@ -406,30 +460,44 @@
         <button type="button" class="transcript-toggle" onclick="toggleTranscript('trans-1')">Afficher / Masquer le script (Transcript)</button>
         <div class="transcript-content" id="trans-1">
           « Bonjour, c’est Sarah. Aujourd’hui, je vous parle de mes cousins. Mon cousin Julien n’est pas du tout bavard ; au contraire, il est très réservé, mais il aide toujours les autres quand ils ont un problème. Ma cousine Camille, elle, adore parler et faire des blagues, mais elle oublie souvent ses devoirs parce qu’elle n’aime pas travailler. Quant à mon frère Antoine, il ne rigole pas souvent en classe : il préfère étudier et il a toujours les meilleures notes. »
+          <br>
+          <button type="button" class="hint-toggle" onclick="toggleHint('h-trans-1')">🇮🇩 Hint (Terjemahan Script)</button>
+          <div class="hint-box" id="h-trans-1">
+            "Halo, ini Sarah. Hari ini aku akan bercerita tentang sepupu-sepupuku. Sepupuku Julien sama sekali tidak banyak bicara; sebaliknya, dia sangat pendiam/tertutup, tetapi dia selalu membantu orang lain ketika mereka punya masalah. Sepupuku Camille suka sekali berbicara dan bercanda, tetapi dia sering lupa mengerjakan PR karena dia tidak suka bekerja/belajar. Sedangkan adik/kakak laki-lakiku Antoine, dia tidak sering bercanda/tertawa di kelas: dia lebih suka belajar dan dia selalu mendapat nilai terbaik."
+          </div>
         </div>
       </div>
     </div>
 
     <div class="question-item" id="q-e1-1">
       <label>1. Comment est Julien avec les autres, malgré son caractère réservé ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-e1-1')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-e1-1">Bagaimana sikap Julien terhadap orang lain, meskipun sifatnya pendiam?</div>
       <input type="text" id="ans-e1-1" placeholder="Ex: Il est serviable / il aide les autres..." />
-      <div class="feedback" id="fb-e1-1">Réponse attendue : Il est serviable / gentil (il aide toujours les autres).</div>
+      <div class="feedback" id="fb-e1-1">Réponse attendue : Il est serviable / gentil (il aide toujours les autres).<br><span class="hint-inline">Artinya: Dia suka membantu / baik hati (selalu menolong orang lain).</span></div>
     </div>
 
     <div class="question-item" id="q-e1-2">
       <label>2. Pourquoi Camille oublie-t-elle souvent ses devoirs ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-e1-2')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-e1-2">Mengapa Camille sering lupa mengerjakan PR-nya?</div>
       <input type="text" id="ans-e1-2" placeholder="Ex: Parce qu'elle est..." />
-      <div class="feedback" id="fb-e1-2">Réponse attendue : Parce qu’elle est paresseuse / elle n’aime pas travailler.</div>
+      <div class="feedback" id="fb-e1-2">Réponse attendue : Parce qu’elle est paresseuse / elle n’aime pas travailler.<br><span class="hint-inline">Artinya: Karena dia malas / dia tidak suka belajar/bekerja.</span></div>
     </div>
 
     <div class="question-item" id="q-e1-3">
       <label>3. Quel adjectif décrit le mieux le caractère d’Antoine en classe ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-e1-3')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-e1-3">Kata sifat apa yang paling menggambarkan karakter Antoine di kelas?</div>
       <input type="text" id="ans-e1-3" placeholder="Ex: Il est..." />
-      <div class="feedback" id="fb-e1-3">Réponse attendue : Il est sérieux (il ne rigole pas souvent et préfère étudier).</div>
+      <div class="feedback" id="fb-e1-3">Réponse attendue : Il est sérieux (il ne rigole pas souvent et préfère étudier).<br><span class="hint-inline">Artinya: Dia serius (tidak sering bercanda dan lebih suka belajar).</span></div>
     </div>
 
     <!-- EXO 2 -->
     <h3>Exo 2 : 4 associations images et descriptions (1 intrus)</h3>
+    <button type="button" class="hint-toggle" onclick="toggleHint('h-exo2-title')">🇮🇩 Hint (Terjemahan)</button>
+    <div class="hint-box" id="h-exo2-title">Latihan 2: 4 pencocokan nama dengan deskripsi (ada 1 pengecoh / tidak terpakai).</div>
+
     <div class="audio-box">
       <div class="audio-controls-row">
         <label class="file-label" for="audio-input-2">📁 Remplacer Audio (Sauvegardé)</label>
@@ -446,6 +514,14 @@
           2. À midi, Inès ne mange pas à la cantine ; elle préfère apporter son sandwich et le manger dehors sur un banc.<br>
           3. Après l’école, Nathan ne regarde jamais la télé : il révise ses leçons sur son ordinateur dans le salon.<br>
           4. Le soir, avant de dîner, Zoé sort dans le jardin pour donner à manger à son chat.
+          <br>
+          <button type="button" class="hint-toggle" onclick="toggleHint('h-trans-2')">🇮🇩 Hint (Terjemahan Script)</button>
+          <div class="hint-box" id="h-trans-2">
+            1. Biasanya Léo mandi di malam hari, tetapi hari ini dia keramas (mencuci rambut) di pagi hari sebelum berangkat.<br>
+            2. Saat siang, Inès tidak makan di kantin; dia lebih suka membawa sandwichnya dan memakannya di luar di atas bangku.<br>
+            3. Sepulang sekolah, Nathan tidak pernah menonton TV: dia mengulang pelajarannya di komputer di ruang tamu.<br>
+            4. Di malam hari sebelum makan malam, Zoé keluar ke taman untuk memberi makan kucingnya.
+          </div>
         </div>
       </div>
     </div>
@@ -508,11 +584,22 @@
         <p><strong>C.</strong> Une fille regarde une émission sur le canapé.</p>
         <p><strong>D.</strong> Un garçon utilise du shampoing dans la salle de bain.</p>
         <p><strong>E.</strong> Une fille s'occupe d'un animal domestique devant la maison.</p>
+        <button type="button" class="hint-toggle" onclick="toggleHint('h-desc-2')">🇮🇩 Hint (Terjemahan Pilihan A–E)</button>
+        <div class="hint-box" id="h-desc-2">
+          <strong>A.</strong> Seorang anak perempuan makan sendirian di udara terbuka (luar ruangan).<br>
+          <strong>B.</strong> Seorang anak laki-laki belajar/bekerja di depan layar di ruang utama (ruang tamu).<br>
+          <strong>C.</strong> Seorang anak perempuan menonton acara (TV) di sofa.<br>
+          <strong>D.</strong> Seorang anak laki-laki menggunakan sampo di kamar mandi.<br>
+          <strong>E.</strong> Seorang anak perempuan mengurus hewan peliharaan di depan rumah.
+        </div>
       </div>
     </div>
 
     <!-- EXO 3 -->
     <h3>Exo 3 : 4 associations images et descriptions (1 intrus)</h3>
+    <button type="button" class="hint-toggle" onclick="toggleHint('h-exo3-title')">🇮🇩 Hint (Terjemahan)</button>
+    <div class="hint-box" id="h-exo3-title">Latihan 3: 4 pencocokan nama dengan deskripsi (ada 1 pengecoh / tidak terpakai).</div>
+
     <div class="audio-box">
       <div class="audio-controls-row">
         <label class="file-label" for="audio-input-3">📁 Remplacer Audio (Sauvegardé)</label>
@@ -529,6 +616,14 @@
           2. Quand il pleut, Alice ne sort pas : elle reste chez elle pour jouer de la guitare.<br>
           3. Pendant les vacances, Gabriel adore aller à la piscine pour nager, même s’il n’aime pas l’eau froide.<br>
           4. Le dimanche après-midi, Juliette prépare souvent un gâteau au chocolat dans la cuisine avec sa mère.
+          <br>
+          <button type="button" class="hint-toggle" onclick="toggleHint('h-trans-3')">🇮🇩 Hint (Terjemahan Script)</button>
+          <div class="hint-box" id="h-trans-3">
+            1. Pada Sabtu pagi, Maxime tidak bermain sepak bola bersama teman-temannya; dia lebih suka berlari sendirian di hutan.<br>
+            2. Saat hujan, Alice tidak keluar: dia tetap di rumah untuk bermain gitar.<br>
+            3. Selama liburan, Gabriel sangat suka pergi ke kolam renang untuk berenang, meskipun dia tidak suka air dingin.<br>
+            4. Pada Minggu sore, Juliette sering membuat kue cokelat di dapur bersama ibunya.
+          </div>
         </div>
       </div>
     </div>
@@ -591,6 +686,14 @@
         <p><strong>C.</strong> Une fille joue d'un instrument de musique à la maison.</p>
         <p><strong>D.</strong> Un groupe de garçons joue avec un ballon sur un terrain.</p>
         <p><strong>E.</strong> Un garçon fait du sport dans un bassin d'eau.</p>
+        <button type="button" class="hint-toggle" onclick="toggleHint('h-desc-3')">🇮🇩 Hint (Terjemahan Pilihan A–E)</button>
+        <div class="hint-box" id="h-desc-3">
+          <strong>A.</strong> Dua orang membuat kue bersama.<br>
+          <strong>B.</strong> Seorang anak laki-laki sedang joging di tengah pepohonan.<br>
+          <strong>C.</strong> Seorang anak perempuan memainkan alat musik di rumah.<br>
+          <strong>D.</strong> Sekelompok anak laki-laki bermain bola di lapangan.<br>
+          <strong>E.</strong> Seorang anak laki-laki berolahraga di dalam kolam air.
+        </div>
       </div>
     </div>
   </div>
@@ -599,62 +702,93 @@
   <div class="card">
     <span class="section-badge">25 points • 10 questions</span>
     <h2>Épreuve 2 : Compréhension écrite</h2>
+    <button type="button" class="hint-toggle" onclick="toggleHint('h-ep2')">🇮🇩 Hint (Terjemahan)</button>
+    <div class="hint-box" id="h-ep2">
+      <strong>Ujian 2: Pemahaman Membaca (Reading)</strong> — 25 poin • 10 pertanyaan.
+    </div>
 
     <div class="blog-box">
       <strong>Le Blog de Camille — Ma journée typique au lycée</strong><br><br>
       Salut tout le monde ! Aujourd’hui, je vous raconte ma routine du lundi au vendredi. Je me réveille à 6 h 30, mais je reste au lit dix minutes avant de me lever. Ensuite, je prends une douche rapide et je m’habille. À 7 h 15, je prends mon petit-déjeuner avec mon petit frère : je mange des tartines et je bois un chocolat chaud.<br><br>
       Je vais au lycée en bus parce que c’est loin de chez moi. Les cours commencent à 8 h 00 et finissent à 16 h 00. Ma matière préférée est le français, mais je déteste les mathématiques ! Après les cours, je rentre à la maison, je goûte et je fais mes devoirs pendant une heure. Le soir, toute ma famille dîne ensemble à 19 h 30. Avant de dormir à 22 h 00, je lis un peu ou je discute avec mes amis sur mon téléphone. Et vous, quelle est votre routine ?
+      <br>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-blog')">🇮🇩 Hint (Terjemahan Teks Blog)</button>
+      <div class="hint-box" id="h-blog">
+        <strong>Blog Camille — Hariku yang biasa di SMA</strong><br><br>
+        Hai semuanya! Hari ini aku akan menceritakan rutinitasku dari Senin sampai Jumat. Aku bangun tidur pukul 06.30, tetapi aku tetap di tempat tidur selama sepuluh menit sebelum beranjak bangun. Setelah itu, aku mandi cepat dan berpakaian. Pukul 07.15, aku sarapan bersama adik laki-lakiku: aku makan roti oles (tartines) dan minum cokelat panas.<br><br>
+        Aku pergi ke SMA naik bus karena jauh dari rumahku. Pelajaran dimulai pukul 08.00 dan selesai pukul 16.00. Mata pelajaran favoritku adalah bahasa Prancis, tetapi aku benci matematika! Sepulang sekolah, aku pulang ke rumah, makan camilan sore, dan mengerjakan PR selama satu jam. Malam harinya, seluruh keluargaku makan malam bersama pukul 19.30. Sebelum tidur pukul 22.00, aku membaca sedikit atau mengobrol dengan teman-temanku di ponsel. Kalau kamu, bagaimana rutinitasmu?
+      </div>
     </div>
 
     <div class="question-item" id="q-r-1">
       <label>1. Qui écrit ce blog ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-r-1')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-r-1">Siapa yang menulis blog ini?</div>
       <input type="text" id="ans-r-1" />
       <div class="feedback" id="fb-r-1">Réponse : Camille.</div>
     </div>
     <div class="question-item" id="q-r-2">
       <label>2. À quelle heure Camille se réveille-t-elle ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-r-2')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-r-2">Jam berapa Camille bangun tidur?</div>
       <input type="text" id="ans-r-2" />
       <div class="feedback" id="fb-r-2">Réponse : À 6 h 30.</div>
     </div>
     <div class="question-item" id="q-r-3">
       <label>3. Que fait-elle juste après s’être réveillée ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-r-3')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-r-3">Apa yang dia lakukan tepat setelah bangun tidur?</div>
       <input type="text" id="ans-r-3" />
-      <div class="feedback" id="fb-r-3">Réponse : Elle reste au lit pendant dix minutes.</div>
+      <div class="feedback" id="fb-r-3">Réponse : Elle reste au lit pendant dix minutes.<br><span class="hint-inline">Artinya: Dia tetap di tempat tidur selama sepuluh menit.</span></div>
     </div>
     <div class="question-item" id="q-r-4">
       <label>4. Avec qui prend-elle son petit-déjeuner ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-r-4')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-r-4">Dengan siapa dia sarapan?</div>
       <input type="text" id="ans-r-4" />
-      <div class="feedback" id="fb-r-4">Réponse : Avec son petit frère.</div>
+      <div class="feedback" id="fb-r-4">Réponse : Avec son petit frère.<br><span class="hint-inline">Artinya: Bersama adik laki-lakinya.</span></div>
     </div>
     <div class="question-item" id="q-r-5">
       <label>5. Qu’est-ce qu’elle mange et boit le matin ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-r-5')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-r-5">Apa yang dia makan dan minum di pagi hari?</div>
       <input type="text" id="ans-r-5" />
-      <div class="feedback" id="fb-r-5">Réponse : Elle mange des tartines et boit un chocolat chaud.</div>
+      <div class="feedback" id="fb-r-5">Réponse : Elle mange des tartines et boit un chocolat chaud.<br><span class="hint-inline">Artinya: Dia makan roti oles dan minum cokelat panas.</span></div>
     </div>
     <div class="question-item" id="q-r-6">
       <label>6. Comment va-t-elle au lycée, et pourquoi ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-r-6')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-r-6">Bagaimana dia pergi ke SMA, dan mengapa?</div>
       <input type="text" id="ans-r-6" />
-      <div class="feedback" id="fb-r-6">Réponse : En bus, parce que le lycée est loin de chez elle.</div>
+      <div class="feedback" id="fb-r-6">Réponse : En bus, parce que le lycée est loin de chez elle.<br><span class="hint-inline">Artinya: Naik bus, karena SMA-nya jauh dari rumahnya.</span></div>
     </div>
     <div class="question-item" id="q-r-7">
       <label>7. À quelle heure les cours se terminent-ils ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-r-7')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-r-7">Jam berapa pelajaran selesai?</div>
       <input type="text" id="ans-r-7" />
       <div class="feedback" id="fb-r-7">Réponse : À 16 h 00.</div>
     </div>
     <div class="question-item" id="q-r-8">
       <label>8. Quelle matière Camille n’aime-t-elle pas ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-r-8')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-r-8">Mata pelajaran apa yang tidak disukai Camille?</div>
       <input type="text" id="ans-r-8" />
-      <div class="feedback" id="fb-r-8">Réponse : Les mathématiques.</div>
+      <div class="feedback" id="fb-r-8">Réponse : Les mathématiques.<br><span class="hint-inline">Artinya: Matematika.</span></div>
     </div>
     <div class="question-item" id="q-r-9">
       <label>9. Combien de temps fait-elle ses devoirs ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-r-9')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-r-9">Berapa lama dia mengerjakan PR-nya?</div>
       <input type="text" id="ans-r-9" />
-      <div class="feedback" id="fb-r-9">Réponse : Pendant une heure.</div>
+      <div class="feedback" id="fb-r-9">Réponse : Pendant une heure.<br><span class="hint-inline">Artinya: Selama satu jam.</span></div>
     </div>
     <div class="question-item" id="q-r-10">
       <label>10. Que fait-elle avant de se coucher à 22 h 00 ?</label>
+      <button type="button" class="hint-toggle" onclick="toggleHint('h-r-10')">🇮🇩 Hint (Terjemahan)</button>
+      <div class="hint-box" id="h-r-10">Apa yang dia lakukan sebelum tidur pukul 22.00?</div>
       <input type="text" id="ans-r-10" />
-      <div class="feedback" id="fb-r-10">Réponse : Elle lit un peu ou discute avec ses amis sur son téléphone.</div>
+      <div class="feedback" id="fb-r-10">Réponse : Elle lit un peu ou discute avec ses amis sur son téléphone.<br><span class="hint-inline">Artinya: Dia membaca sedikit atau mengobrol dengan teman-temannya di ponsel.</span></div>
     </div>
   </div>
 
@@ -663,6 +797,11 @@
     <span class="section-badge">25 points • 60–70 mots</span>
     <h2>Épreuve 3 : Production écrite</h2>
     <p><strong>Consigne :</strong> Racontez vos week-ends (60–70 mots). Utilisez le compteur en temps réel ci-dessous pour vérifier la longueur de votre texte.</p>
+    <button type="button" class="hint-toggle" onclick="toggleHint('h-ep3')">🇮🇩 Hint (Terjemahan Instruksi)</button>
+    <div class="hint-box" id="h-ep3">
+      <strong>Ujian 3: Menulis (Writing)</strong> — 25 poin • 60–70 kata.<br>
+      <strong>Instruksi:</strong> Ceritakan akhir pekanmu (60–70 kata). Gunakan penghitung kata otomatis di bawah ini untuk mengecek panjang teksmu.
+    </div>
 
     <textarea id="essay-input" rows="6" placeholder="Écrivez votre paragraphe en français ici..." oninput="updateWordCount()"></textarea>
     <div class="word-counter" id="word-counter">Nombre de mots : 0 / 60–70 mots</div>
@@ -671,6 +810,11 @@
       <button type="button" class="transcript-toggle" onclick="toggleTranscript('sample-essay')">Voir un exemple de réponse (61–65 mots)</button>
       <div class="transcript-content" id="sample-essay">
         Le week-end, j’aime beaucoup me reposer et passer du temps avec ma famille. Le samedi matin, je fais du sport au parc avec mes amis. L’après-midi, je regarde des films ou je joue aux jeux vidéo dans ma chambre. Le dimanche, je fais mes devoirs pour l’école et j’aide mes parents à préparer le déjeuner. Le soir, je me couche tôt.
+        <br>
+        <button type="button" class="hint-toggle" onclick="toggleHint('h-sample')">🇮🇩 Hint (Terjemahan Contoh Jawaban)</button>
+        <div class="hint-box" id="h-sample">
+          Saat akhir pekan, aku sangat suka beristirahat dan menghabiskan waktu bersama keluargaku. Pada Sabtu pagi, aku berolahraga di taman bersama teman-temanku. Sore harinya, aku menonton film atau bermain gim video di kamarku. Pada hari Minggu, aku mengerjakan PR untuk sekolah dan membantu orang tuaku menyiapkan makan siang. Malam harinya, aku tidur lebih awal.
+        </div>
       </div>
     </div>
   </div>
@@ -829,6 +973,22 @@
     el.style.display = el.style.display === "block" ? "none" : "block";
   }
 
+  function toggleHint(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+  }
+
+  let allHintsShown = false;
+  function toggleAllHints(btn) {
+    allHintsShown = !allHintsShown;
+    document.querySelectorAll(".hint-box").forEach(el => {
+      el.style.display = allHintsShown ? "block" : "none";
+    });
+    btn.textContent = allHintsShown
+      ? "🇮🇩 Masquer tous les hints (Terjemahan)"
+      : "🇮🇩 Afficher / Masquer tous les hints (Terjemahan)";
+  }
+
   function updateWordCount() {
     const text = document.getElementById("essay-input").value.trim();
     const counter = document.getElementById("word-counter");
@@ -918,3 +1078,9 @@
 
 </body>
 </html>
+"""
+
+with open("index-id-hints.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Saved index-id-hints.html successfully")
